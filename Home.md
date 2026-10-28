@@ -11,11 +11,18 @@ Install with `OpenNDOF-Setup.exe` from the latest release. It installs the dashb
 
 ## Device/application support notes
 
-- **SolidWorks and other COM-based CAD apps** — supported. The COM server implements connection points itself so event-driven clients receive `SensorInput` / `KeyDown` / `KeyUp` at full device rate. Verify any install with:
+- **Classic TDxInput COM API clients (older AutoCAD-family apps)** — supported.
+  The COM server implements connection points itself so event-driven clients
+  receive `SensorInput` / `KeyDown` / `KeyUp` at full device rate. Verify any
+  install with:
   ```
   dotnet run --project tools\ComTestHarness -- 10
   ```
   (expect `RESULT: COM server healthy`; move the puck while it samples).
+- **SolidWorks (tested 2016 and 2022)** — its 3Dconnexion support is **gated on
+  the 3DxWare driver**: without it, SolidWorks never even loads the TDxInput COM
+  server (verified via the activation trace). A COM replacement cannot serve
+  SolidWorks; install 3DxWare for it (note 3DxWare only supports recent devices).
 - **[[Fusion-360-SpaceMouse]]** — its built-in SpaceMouse support is tied to the 3DxWare driver and never uses the TDxInput COM API. An **experimental** add-in + bridge drives the Fusion viewport instead (see the page).
 - **[[FreeCAD-3Dconnexion]]** — only works out of the box with recent hardware + the 3DxWare driver; older devices need a FreeCAD build compiled with raw-input support (see the page).
 
